@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /whatsapp/
+Disallow: /lp/
+
+Sitemap: https://lidercoberturas.com.br/sitemap.xml
