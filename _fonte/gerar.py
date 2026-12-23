@@ -21,8 +21,10 @@ HOJE = date.today().isoformat()
 # ---------------------------------------------------------------- dados reais
 EMPRESA = {
     "nome": "Lider Coberturas e Galpões Infláveis",
-    "fixo": "(16) 3343-5238",
-    "fixo_link": "tel:+551633435238",
+    "fixo": "(16) 2316-0207",  # usado nos botões "Ligar"
+    "fixo_link": "tel:+551623160207",
+    "fixo2": "(16) 2316-0191",
+    "fixo2_link": "tel:+551623160191",
     "celular": "(16) 98176-0035",
     "celular_link": "tel:+5516981760035",
     "whats_numero": "5516981760035",
@@ -150,6 +152,7 @@ def rodape() -> str:
         <ul>
           <li><a href="{WHATS}" target="_blank" rel="noopener" data-whats>WhatsApp {e['celular']}</a></li>
           <li><a href="{e['fixo_link']}">Telefone {e['fixo']}</a></li>
+          <li><a href="{e['fixo2_link']}">Telefone {e['fixo2']}</a></li>
           <li><a href="{e['celular_link']}">Assistência 24h {e['celular']}</a></li>
           <li><a href="mailto:{e['email']}">{e['email']}</a></li>
         </ul>
@@ -338,9 +341,9 @@ PERGUNTAS = [
     ("O que é um galpão inflável?",
      "<p>É um armazém feito de lona especial que fica em pé com ar. Um motor (insuflador) sopra ar o tempo todo entre as camadas da lona, mantendo a cúpula firme. Não tem estrutura de ferro, por isso o espaço interno é 100% livre.</p>"),
     ("E se faltar energia elétrica?",
-     "<p>O armazém completo vem com motor a diesel de emergência. Se a energia cair, o motor reserva mantém o galpão inflado.</p>"),
+     "<p>O armazém completo vem com motor a diesel de emergência. Se a energia cair, o motor reserva mantém o galpão inflado. O gerador de energia é opcional e cobrado à parte.</p>"),
     ("Qual o tamanho do galpão?",
-     "<p>Os galpões infláveis têm de 20 a 40 metros de frente, altura central de até 10,5 metros e o comprimento que você precisar. Cada projeto é feito sob medida.</p>"),
+     "<p>Os galpões infláveis têm de 20 a 40 metros de frente, altura central de até 14 metros e o comprimento que você precisar. Cada projeto é feito sob medida.</p>"),
     ("Quanto tempo dura?",
      "<p>A vida útil do galpão inflável é de aproximadamente oito anos. A lona tem tratamento contra raios UV/IV, fungos e mofo.</p>"),
     ("Caminhão e empilhadeira conseguem entrar?",
@@ -378,7 +381,7 @@ SCHEMA_EMPRESA = {
     "url": SITE + "/",
     "logo": SITE + "/assets/img/logo-lider.svg",
     "image": SITE + "/assets/img/fotos/compartilhar.jpg",
-    "telephone": "+55-16-3343-5238",
+    "telephone": ["+55-16-2316-0207", "+55-16-2316-0191"],
     "email": EMPRESA["email"],
     "address": {"@type": "PostalAddress", "streetAddress": EMPRESA["rua"], "addressLocality": EMPRESA["cidade"],
                 "addressRegion": EMPRESA["uf"], "postalCode": EMPRESA["cep"], "addressCountry": "BR"},
@@ -440,7 +443,7 @@ def inicio() -> None:
   <div class="container">
     <div class="numeros">
       <div class="numero"><strong>1.000 m²</strong><span>montados por dia</span></div>
-      <div class="numero"><strong>até 10,5 m</strong><span>de altura no centro</span></div>
+      <div class="numero"><strong>até 14 m</strong><span>de altura no centro</span></div>
       <div class="numero"><strong>≈ 8 anos</strong><span>de vida útil da lona</span></div>
       <div class="numero"><strong>24 horas</strong><span>de assistência técnica</span></div>
     </div>
@@ -571,7 +574,7 @@ def galpoes() -> None:
       <h2>Características do galpão inflável</h2>
     </div>
     <table class="ficha">
-      <tr><th>Tamanho</th><td>De 20 a 40 metros de frente, altura central de até 10,5 metros e o comprimento que você precisar</td></tr>
+      <tr><th>Tamanho</th><td>De 20 a 40 metros de frente, altura central de até 14 metros e o comprimento que você precisar</td></tr>
       <tr><th>Montagem</th><td>Instantânea: até 1.000 m² por dia</td></tr>
       <tr><th>Fundação</th><td>Não precisa de fundação, amarrações ou estruturas metálicas. Basta piso nivelado</td></tr>
       <tr><th>Material</th><td>Tecido sintético com tratamento químico contra raios UV/IV, fungos e mofo, com bloqueador solar</td></tr>
@@ -612,7 +615,7 @@ def galpoes() -> None:
 {chamada_final("Quer um galpão inflável?", "Diga o tamanho aproximado e o que vai guardar. Mandamos um orçamento sob medida, para comprar ou alugar.")}
 """
     pagina("/galpoes/", "Galpão Inflável: Armazém Inflável sob Medida | Lider Coberturas",
-           "Galpões e armazéns infláveis de 20 a 40 m de frente e até 10,5 m de altura. Montagem de 1.000 m² por dia, sem fundação, sem IPTU. Venda e locação.",
+           "Galpões e armazéns infláveis de 20 a 40 m de frente e até 14 m de altura. Montagem de 1.000 m² por dia, sem fundação, sem IPTU. Venda e locação.",
            corpo)
 
 
@@ -700,6 +703,7 @@ def assistencia() -> None:
       <a class="canal" href="{EMPRESA['celular_link']}"><span class="icone">{icone("tel")}</span><span><small>Assistência 24 horas (ligação)</small><strong>{EMPRESA['celular']}</strong></span></a>
       <a class="canal" href="{WHATS}" target="_blank" rel="noopener" data-whats><span class="icone">{icone("whats")}</span><span><small>WhatsApp</small><strong>{EMPRESA['celular']}</strong></span></a>
       <a class="canal" href="{EMPRESA['fixo_link']}"><span class="icone">{icone("tel")}</span><span><small>Telefone do escritório</small><strong>{EMPRESA['fixo']}</strong></span></a>
+      <a class="canal" href="{EMPRESA['fixo2_link']}"><span class="icone">{icone("tel")}</span><span><small>Telefone do escritório</small><strong>{EMPRESA['fixo2']}</strong></span></a>
       <a class="canal" href="mailto:{EMPRESA['email']}"><span class="icone">{icone("email")}</span><span><small>E-mail</small><strong>{EMPRESA['email']}</strong></span></a>
     </div>
   </div>
@@ -775,6 +779,7 @@ def contato() -> None:
       <div class="canais">
         <a class="canal" href="{WHATS}" target="_blank" rel="noopener" data-whats><span class="icone">{icone("whats")}</span><span><small>WhatsApp (toque para abrir)</small><strong>{e['celular']}</strong></span></a>
         <a class="canal" href="{e['fixo_link']}"><span class="icone">{icone("tel")}</span><span><small>Telefone (toque para ligar)</small><strong>{e['fixo']}</strong></span></a>
+        <a class="canal" href="{e['fixo2_link']}"><span class="icone">{icone("tel")}</span><span><small>Telefone (toque para ligar)</small><strong>{e['fixo2']}</strong></span></a>
         <a class="canal" href="{e['celular_link']}"><span class="icone">{icone("relogio")}</span><span><small>Assistência 24 horas</small><strong>{e['celular']}</strong></span></a>
         <a class="canal" href="mailto:{e['email']}"><span class="icone">{icone("email")}</span><span><small>E-mail</small><strong>{e['email']}</strong></span></a>
         <a class="canal" href="{e['mapa']}" target="_blank" rel="noopener"><span class="icone">{icone("mapa")}</span><span><small>Endereço (toque para ver no mapa)</small><strong>{e['rua']} · {e['bairro']} · {e['cidade']}/{e['uf']}</strong></span></a>
@@ -800,7 +805,7 @@ def contato() -> None:
 </section>
 """
     pagina("/contato/", "Contato e Orçamento | Lider Coberturas",
-           f"Peça seu orçamento de galpão inflável ou estruturado. WhatsApp {e['celular']}, telefone {e['fixo']}, Ibaté/SP. Atendemos todo o Brasil.",
+           f"Peça seu orçamento de galpão inflável ou estruturado. WhatsApp {e['celular']}, telefones {e['fixo']} e {e['fixo2']}, Ibaté/SP. Atendemos todo o Brasil.",
            corpo, schema=[SCHEMA_EMPRESA])
 
 
@@ -1026,10 +1031,10 @@ def extras() -> None:
 
 > Empresa de Ibaté/SP especializada em confecção, venda, locação e assistência técnica 24h de galpões e armazéns infláveis e estruturados, sob medida, com atendimento em todo o Brasil.
 
-- Galpão inflável: lona inflada por insuflador, sem estrutura metálica; 20 a 40 m de frente, altura central até 10,5 m, comprimento sob medida; montagem de até 1.000 m² por dia; vida útil aproximada de 8 anos; motor a diesel de emergência; eclusa para caminhões, carretas e empilhadeiras; lona com tratamento UV/IV, antifungo e auto-extinguível.
+- Galpão inflável: lona inflada por insuflador, sem estrutura metálica; 20 a 40 m de frente, altura central até 14 m, comprimento sob medida; montagem de até 1.000 m² por dia; vida útil aproximada de 8 anos; motor a diesel de emergência; eclusa para caminhões, carretas e empilhadeiras; lona com tratamento UV/IV, antifungo e auto-extinguível.
 - Galpão estruturado: aço carbono e lona de alta durabilidade, sob medida para grandes áreas.
 - Ambos: sem fundação (basta piso nivelado), não agregam IPTU, montados em módulos.
-- Contato: WhatsApp e assistência 24h {EMPRESA['celular']}; telefone {EMPRESA['fixo']}; {EMPRESA['email']}; {EMPRESA['rua']}, {EMPRESA['bairro']}, {EMPRESA['cidade']}/{EMPRESA['uf']}, CEP {EMPRESA['cep']}.
+- Contato: WhatsApp e assistência 24h {EMPRESA['celular']}; telefones {EMPRESA['fixo']} e {EMPRESA['fixo2']}; {EMPRESA['email']}; {EMPRESA['rua']}, {EMPRESA['bairro']}, {EMPRESA['cidade']}/{EMPRESA['uf']}, CEP {EMPRESA['cep']}.
 
 ## Páginas
 - [Galpão inflável]({SITE}/galpoes/)
