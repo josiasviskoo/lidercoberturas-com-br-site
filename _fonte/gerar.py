@@ -279,7 +279,7 @@ def relativo(html: str, url: str) -> str:
             valor = caminho(valor)
         return f'{nome}="{valor}"'
 
-    html = _re.sub(r'\b(href|src|srcset|imagesrcset|data-grande)="([^"]*)"', attr, html)
+    html = _re.sub(r'\b(href|src|srcset|imagesrcset|data-grande|poster)="([^"]*)"', attr, html)
     return _re.sub(r'url=(/[^"]*)"', lambda m: "url=" + caminho(m.group(1)) + '"', html)
 
 
@@ -406,7 +406,9 @@ def galeria(itens: list[tuple[str, str]], largos: tuple[int, ...] = ()) -> str:
 def inicio() -> None:
     corpo = f"""
 <section class="hero">
-  <div class="hero-img">{foto("galpao-inflavel-vista-aerea", "Galpão inflável branco da Lider Coberturas instalado ao lado de um barracão, visto de cima", prioridade=True, tamanhos="100vw")}</div>
+  <div class="hero-img">{foto("video-home-capa", "Vista aérea de uma usina em meio à plantação", prioridade=True, tamanhos="100vw")}
+    <video class="hero-video" data-src="/assets/video/galpao-inflavel-home.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <button class="hero-pausa" type="button" hidden>Pausar vídeo</button>
   <div class="arco" aria-hidden="true"></div>
   <div class="container">
     <span class="selo">{icone("relogio").replace('<svg', '<svg width="18" height="18"')} Assistência técnica 24 horas</span>
@@ -428,7 +430,7 @@ def inicio() -> None:
         <div class="cartao-corpo"><h3>Galpão inflável</h3><p>Lona que fica em pé com ar. Sem ferro, com todo o espaço livre por dentro. Montagem de até 1.000 m² por dia.</p><span class="cartao-link">Ver galpão inflável</span></div>
       </a>
       <a class="cartao" href="/estruturados/">
-        {foto("galpao-estruturado-interno", "Interior de galpão estruturado com estrutura metálica e lona", tamanhos="(max-width: 640px) 100vw, 33vw")}
+        {foto("galpao-estruturado", "Galpão estruturado com treliças metálicas e cobertura em lona branca", tamanhos="(max-width: 640px) 100vw, 33vw")}
         <div class="cartao-corpo"><h3>Galpão estruturado</h3><p>Estrutura de aço carbono com lona de alta durabilidade, para grandes áreas de armazenagem.</p><span class="cartao-link">Ver galpão estruturado</span></div>
       </a>
       <a class="cartao" href="/assistencia-tecnica/">
@@ -542,7 +544,7 @@ def inicio() -> None:
 """
     pagina("/", "Galpões Infláveis e Estruturados sob Medida | Lider Coberturas",
            "Galpões e armazéns infláveis e estruturados para armazenagem de grãos, safras e produtos. Venda, locação e assistência técnica 24h em todo o Brasil. Ibaté/SP.",
-           corpo, schema=[SCHEMA_EMPRESA, schema_perguntas()], pre_carregar="galpao-inflavel-vista-aerea")
+           corpo, schema=[SCHEMA_EMPRESA, schema_perguntas()], pre_carregar="video-home-capa")
 
 
 def galpoes() -> None:
@@ -564,6 +566,19 @@ def galpoes() -> None:
       {botao_whats("Pedir orçamento")}
     </div>
     <div class="foto-recortada">{foto("galpao-inflavel-interno-arcos", "Interior do galpão inflável com arcos de lona e vão livre")}</div>
+  </div>
+</section>
+
+<section class="secao secao-preta" id="video">
+  <div class="container">
+    <div class="titulo-secao">
+      <span class="etiqueta">Vídeo</span>
+      <h2>Veja o galpão inflável por fora e por dentro</h2>
+    </div>
+    <video class="video-galpao" controls playsinline preload="none" width="1280" height="720" poster="/assets/img/fotos/video-galpao-capa.webp" aria-label="Vídeo do galpão inflável da Lider Coberturas, por fora e por dentro">
+      <source src="/assets/video/galpao-inflavel.mp4" type="video/mp4">
+      <a href="/assets/video/galpao-inflavel.mp4">Assistir ao vídeo do galpão inflável</a>
+    </video>
   </div>
 </section>
 
@@ -622,10 +637,10 @@ def galpoes() -> None:
 def estruturados() -> None:
     corpo = hero_pagina("Galpão estruturado", "Galpões estruturados de aço e lona",
                         "Projetados sob medida para grandes áreas de armazenagem, com aço carbono e lona de alta durabilidade.",
-                        "galpao-estruturado-interno", "Interior de galpão estruturado com treliças metálicas e iluminação", "Galpão estruturado") + f"""
+                        "galpao-estruturado", "Galpão estruturado com treliças metálicas e cobertura em lona branca", "Galpão estruturado") + f"""
 <section class="secao">
   <div class="container duas-colunas">
-    <div class="foto-recortada">{foto("galpao-estruturado-lateral", "Galpão estruturado com cobertura e fechamento em lona")}</div>
+    <div class="foto-recortada">{foto("galpao-estruturado-interno", "Interior de galpão estruturado com treliças metálicas, cobertura em lona e vão livre")}</div>
     <div>
       <span class="etiqueta">O que é</span>
       <h2>Estrutura firme, montagem rápida</h2>

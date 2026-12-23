@@ -20,6 +20,28 @@
     });
   }
 
+  // Vídeo de fundo da home: só carrega depois da página abrir.
+  // Quem pediu menos movimento ou economia de dados continua vendo a foto.
+  var fundo = document.querySelector('.hero-video');
+  var pausa = document.querySelector('.hero-pausa');
+  var semMovimento = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var economia = navigator.connection && navigator.connection.saveData;
+  if (fundo && pausa && !semMovimento && !economia) {
+    var iniciar = function () {
+      fundo.muted = true;
+      fundo.addEventListener('playing', function () { fundo.classList.add('tocando'); pausa.hidden = false; });
+      fundo.src = fundo.getAttribute('data-src');
+      var p = fundo.play();
+      if (p && p.catch) p.catch(function () { /* navegador bloqueou: fica a foto */ });
+    };
+    if (document.readyState === 'complete') iniciar();
+    else window.addEventListener('load', iniciar);
+    pausa.addEventListener('click', function () {
+      if (fundo.paused) { fundo.play(); pausa.textContent = 'Pausar vídeo'; }
+      else { fundo.pause(); pausa.textContent = 'Continuar vídeo'; }
+    });
+  }
+
   // Ampliar fotos da galeria
   var visor = document.querySelector('.visor');
   if (visor && typeof visor.showModal === 'function') {
